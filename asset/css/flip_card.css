@@ -1,0 +1,186 @@
+/* RESET */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+/* ----- */
+/* BODY */
+/* Usefull only to center your card for THIS example */
+body{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    width: 80%;
+    margin: auto;
+    min-height: 100vh;
+}
+/* ---- */
+
+/* Your CARDS */
+.flip-card{
+    position: relative;
+    width: 400px;
+    height: 700px;
+    /* Positionned in 3D */
+    transform-style: preserve-3d;
+    /* The way how the card flips, try with 20em, you'll see the result */
+    /* perspective: 20em; */
+    perspective: 50em;
+}
+
+.flip-card .flip-card-front, .flip-card .flip-card-back{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Important */
+    backface-visibility: hidden;
+    transition: 1s;
+    box-shadow: 0 0 15px grey;
+    border: 2px solid grey;
+    border-radius: 24px;
+}
+/* Back of card */
+.flip-card-back{
+    /* Don't forget to rotate it first */
+    transform: rotateY(180deg);
+    background-color: #ccd1d8;
+    color: #384156;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+/* Img section */
+.flip-card-back img{
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+    border-radius: 24px 24px 0 0;
+}
+/* Text section (h2, p, a) */
+.flip-card-back .text{
+    padding: 25px;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.text h2{
+    height: 20%;
+}
+/* paragraphe section */
+.text-p {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 10px;
+    height: 60%;
+    overflow:auto;
+    scrollbar-color: #384156 #ccd1d8;
+    scrollbar-width: thin;
+    line-height: 1.5em;
+}
+/* Our rotate system */
+.flip-card:hover .flip-card-back{
+    transform: rotateY(0deg);
+    border-color: #384156;
+    box-shadow: 0 0 15px #384156;
+}
+.flip-card:hover .flip-card-front{
+    transform: rotateY(-180deg);
+}
+/* ---------- */
+
+/* BUTTON */
+.btn{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    max-width: 80px;
+    padding: 5px 30px;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    color: white;
+    transition: 1s;
+}
+
+.btn-marine{
+    background-color: #384156;
+    border-color: #ccd1d8;
+}
+
+.btn-marine:hover{
+    background: linear-gradient(45deg, #ccd1d8 40%, #384156 100%);
+    color: #384156;
+    border-color: #384156;
+}
+/* ------ */
+
+/* IF I need to change a card always after .text-p, since our css is read from top to bottom*/
+/* Two colors to change, one lighter and one darker  to contrast with each other, choose wisely*/
+/* CARD 2 */
+.text-p-c2{
+    scrollbar-color: #51171d #f7a101;
+}
+
+.flip-card:hover .flip-card-back-c2{
+    border-color: #51171d;
+    box-shadow: 0 0 15px #51171d;
+}
+
+.flip-card-back-c2{
+    background-color: #f7a101;
+    color: #51171d;
+}
+
+.btn-burgundy{
+    background-color: #51171d;
+    border-color: #f7a101;
+}
+
+.btn-burgundy:hover{
+    background: linear-gradient(45deg, #f7a101 40%, #51171d 100%);
+    color: #51171d;
+    border-color: #51171d;
+}
+/* ------ */
+/* CARD 3 */
+.text-p-c3{
+    scrollbar-color: #f35f51 #fdc5ba;
+}
+
+.flip-card:hover .flip-card-back-c3{
+    border-color: #f35f51;
+    box-shadow: 0 0 15px #f35f51;
+}
+
+.flip-card-back-c3{
+    background-color: #fdc5ba;
+    color: #f35f51;
+}
+
+.btn-pink{
+    background-color: #f35f51;
+    border-color: #fdc5ba;
+}
+
+.btn-pink:hover{
+    background: linear-gradient(45deg, #fdc5ba 40%, #f35f51 100%);
+    color: #f35f51;
+    border-color: #f35f51;
+}
+/* ------ */
+/* -------------------------- */
